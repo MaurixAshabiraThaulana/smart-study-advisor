@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Advisor</title>
+    <style>
+        /* CSS tetap sama seperti sebelumnya */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #ffffff;
+            padding: 2rem 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 0.85rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #advice-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #e9f5ff;
+            border-left: 5px solid #007bff;
+            border-radius: 5px;
+            display: none;
+            white-space: pre-line;
+        }
+        #advice-result h2 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🧠 Smart Study Advisor</h1>
+        <p style="text-align:center; color: #666;">Isi data di bawah ini untuk mendapatkan saran belajar yang dipersonalisasi.</p>
+        
+        <!-- Form tidak memerlukan action atau method lagi -->
+        <form id="advice-form">
+            <div class="form-group">
+                <label for="subject">Mata Pelajaran:</label>
+                <select name="subject" id="subject" required>
+                    <option value="">-- Pilih Mata Pelajaran --</option>
+                    <option value="Matematika">Matematika</option>
+                    <option value="Pemrograman">Pemrograman</option>
+                    <option value="Sejarah">Sejarah</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="level">Tingkat Pemahaman:</label>
+                <select name="level" id="level" required>
+                    <option value="">-- Pilih Tingkat --</option>
+                    <option value="Pemula">Pemula</option>
+                    <option value="Menengah">Menengah</option>
+                    <option value="Lanjutan">Lanjutan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="time">Waktu Belajar Tersedia (jam):</label>
+                <input type="number" id="time" name="time" min="0.5" max="8" step="0.5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="method">Metode Belajar Favorit:</label>
+                <select name="method" id="method" required>
+                    <option value="">-- Pilih Metode --</option>
+                    <option value="Visual">Visual (Gambar, Diagram)</option>
+                    <option value="Auditori">Auditori (Dengar, Ucapkan)</option>
+                    <option value="Kinestetik">Kinestetik (Praktik, Gerak)</option>
+                </select>
+            </div>
+
+            <button type="submit">Dapatkan Saran Belajar</button>
+        </form>
+
+        <div id="advice-result">
+            <h2>Saran Anda:</h2>
+            <p id="advice-text"></p>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIKA CERDAS DIPINDAHKAN KE SINI ---
+        function generateAdvice(subject, level, time, method) {
+            let advicePoints = [];
+            
+            if (subject === "Matematika") {
+                advicePoints.push("📐 Fokus pada pemahaman konsep, bukan sekadar menghafal rumus.");
+                if (level === "Pemula") {
+                    advicePoints.push("Mulai dari soal-soal dasar untuk membangun fondasi yang kuat.");
+                } else {
+                    advicePoints.push("Coba soal-soal tantangan atau olimpiade untuk meningkatkan kemampuan.");
+                }
+            } else if (subject === "Pemrograman") {
+                advicePoints.push("💻 Praktik langsung adalah kunci. Tulis kode setiap hari.");
+                advicePoints.push("Jangan takut untuk error. Baca pesan error dan cari tahu penyebabnya.");
+                if (level === "Pemula") {
+                    advicePoints.push("Ikuti tutorial interaktif dan bangun proyek kecil (misal: kalkulator, to-do list).");
+                }
+            } else if (subject === "Sejarah") {
+                advicePoints.push("📜 Ceritakan kembali peristiwa sejarah dengan kata-kata Anda sendiri.");
+                advicePoints.push("Hubungkan peristiwa satu dengan lain untuk membentuk garis waktu yang jelas.");
+            }
+
+            if (time < 2) {
+                advicePoints.push("⏱️ Waktu Anda terbatas. Fokus pada satu topik penting saja. Gunakan teknik Pomodoro (25 menit belajar, 5 menit istirahat).");
+            } else if (time >= 2 && time < 4) {
+                advicePoints.push("⏳ Waktu yang cukup. Bagi sesi menjadi: 40% belajar konsep baru, 60% latihan soal/mengulang.");
+            } else {
+                advicePoints.push("🕰️ Waktu yang sangat longgar! Manfaatkan untuk mendalam, mengerjakan proyek, atau mengajari orang lain.");
+            }
+
+            if (method === "Visual") {
+                advicePoints.push("🎨 Gunakan diagram, peta pikiran (mind map), atau warna-warni dalam catatan Anda.");
+            } else if (method === "Auditori") {
+                advicePoints.push("🎧 Dengarkan podcast atau video penjelasan. Coba jelaskan materi keras-keras kepada diri sendiri.");
+            } else if (method === "Kinestetik") {
+                advicePoints.push("🤚 Gunakan flashcard yang bisa Anda susun. Buat model fisik atau terapkan konsep dalam proyek nyata.");
+            }
+
+            if (!advicePoints.length) {
+                return "Coba mulai dengan merencanakan topik apa yang akan dipelajari hari ini.";
+            }
+
+            return advicePoints.join("<br>");
+        }
+
+        // --- LOGIKA INTERAKSI FORM ---
+        const adviceForm = document.getElementById('advice-form');
+        const adviceResult = document.getElementById('advice-result');
+        const adviceText = document.getElementById('advice-text');
+
+        adviceForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah reload halaman
+
+            // Ambil nilai langsung dari form
+            const subject = document.getElementById('subject').value;
+            const level = document.getElementById('level').value;
+            const time = parseFloat(document.getElementById('time').value);
+            const method = document.getElementById('method').value;
+            
+            // Panggil fungsi JavaScript lokal
+            const advice = generateAdvice(subject, level, time, method);
+            
+            // Tampilkan hasil
+            adviceResult.style.display = 'block';
+            adviceText.innerHTML = advice;
+        });
+    </script>
+</body>
+</html>
